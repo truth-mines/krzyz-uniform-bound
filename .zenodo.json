@@ -1,0 +1,74 @@
+{
+  "title": "Uniform All-n Coefficient Bound for Krzyż's Conjecture (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization proving the closed-form uniform all-n upper bound |a_n| <= (10/13)(1 - arccos(10/13)/pi) + sqrt(69)/(13*pi) + 18/(91*pi) ≈ 0.8658611630 and the strict rational bound |a_n| < 86587/100000 for every n >= 1 and every bounded nonvanishing holomorphic function on the open unit disk (f z != 0 and ||f z|| <= 1). Improves the standing uniform all-n bound of Ermers (1990, ≈ 0.9991785470) by 163.29x in the margin 1 - C and closes 50.76% of the gap from 1 to 2/e. Verified in Lean 4 using only the three standard axioms (propext, Classical.choice, Quot.sound) with no sorry and no native_decide.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "complex analysis",
+    "Krzyż conjecture",
+    "bounded nonvanishing holomorphic functions",
+    "Taylor coefficients",
+    "singular inner functions",
+    "Carathéodory-Toeplitz theorem",
+    "oscillatory integrals"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/BF02813302",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF02761076",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1080/0278107031000152616",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.aim.2014.12.031",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.15206",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.48550/arXiv.2610.15206",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.00397",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.48550/arXiv.2611.00397",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.23817",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.48550/arXiv.2610.23817",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

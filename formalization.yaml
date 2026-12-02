@@ -1,0 +1,226 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Uniform All-n Coefficient Bound for Krzyż's Conjecture
+  description: >-
+    Standalone Lean 4.35.0 formalization proving the closed-form uniform upper bound
+    |a_n| <= (10/13)(1 - arccos(10/13)/pi) + sqrt(69)/(13*pi) + 18/(91*pi) ≈ 0.8658611630
+    and the strict rational bound |a_n| < 86587/100000 for every n >= 1 and every bounded
+    nonvanishing holomorphic function f on the open unit disk satisfying f z != 0 and ||f z|| <= 1.
+    This improves the standing uniform all-n bound of Ermers (1990, 4/5 + (4/pi) sin(pi/20)
+    ≈ 0.9991785470) by a factor of 163.29 in the margin 1 - C and closes 50.76% of the gap
+    from 1 to the conjectured Krzyż bound 2/e ≈ 0.7357588823. The proof combines a holomorphic
+    negative-logarithm representation, Carathéodory-Toeplitz spectral reduction to N-atomic
+    singular inner functions (N <= n), boundary cosine integral representation, the
+    Cotangent-Cauchy-Schwarz inequality, a layer-cake differential inequality, convex
+    oscillation-loss bounds on sublevel and superlevel sets at truncation parameter gamma = 100/9,
+    and elementary alternating cosine Taylor bounds. All 11 compared theorems and all 110 proved
+    statements use only the three standard Lean axioms (propext, Classical.choice, Quot.sound)
+    with no sorry and no native_decide.
+  authors:
+  - tomato414941
+  license: MIT
+  responsible_maintainers:
+  - tomato414941
+classification:
+  arxiv:
+  - math.CV
+  msc2020:
+  - 30C50
+  - 30J05
+  - 30H05
+  - 30B10
+sources:
+- title: >-
+    Uniform all-n coefficient upper bound (10/13)(1 - arccos(10/13)/pi) + sqrt(69)/(13*pi)
+    + 18/(91*pi) < 86587/100000 for Krzyż's conjecture
+  type: original-proof
+  relationship: other
+  note: >-
+    Self-contained Lean 4.35.0 proof establishing a uniform all-n Taylor coefficient upper bound
+    for bounded nonvanishing holomorphic functions on the open unit disk. Prior-art checks on
+    2026-12-02 across arXiv, OpenAlex, GitHub, Palomar, and LeftToSolve found no prior uniform
+    all-n bound improving Ermers (1990) accepted in the literature and no prior Lean formalization
+    of these theorems; global novelty beyond searched indexed sources as of 2026-12-02 is not
+    claimed.
+- title: Problem 1 (Fourth Conference on Analytic Functions, Łódź 1966)
+  authors:
+  - Jan G. Krzyż
+  type: paper
+  location: Annales Polonici Mathematici, Vol. 20 (1968), p. 314
+  relationship: background
+  note: >-
+    Formulates Krzyż's conjecture that every bounded nonvanishing holomorphic function on the open
+    unit disk satisfies |a_n| <= 2/e for all n >= 1, with equality at rotations of
+    exp(-(1 + z^n)/(1 - z^n)).
+- title: A coefficient problem for bounded nonvanishing functions
+  authors:
+  - J. A. Hummel
+  - Stephen Scheinberg
+  - Lawrence Zalcman
+  id: https://doi.org/10.1007/BF02813302
+  type: paper
+  location: Journal d'Analyse Mathématique, Vol. 31 (1977), pp. 169-190
+  relationship: background
+  note: >-
+    Proves Krzyż's conjecture for n = 3 and establishes structural properties of extremal singular
+    inner functions for the bounded nonvanishing coefficient problem.
+- title: Coefficients of nonvanishing functions in H^∞
+  authors:
+  - Charles Horowitz
+  id: https://doi.org/10.1007/BF02761076
+  type: paper
+  location: Israel Journal of Mathematics, Vol. 30 (1978), pp. 285-291
+  relationship: background
+  note: >-
+    Proves the first nontrivial uniform all-n upper bound |a_n| <= 1 - 1/(3*pi) + (4/pi) sin(1/12)
+    ≈ 0.9998772379 for bounded nonvanishing functions in H^infinity.
+- title: Coefficient estimates for bounded nonvanishing functions
+  authors:
+  - R. J. P. M. Ermers
+  type: other
+  location: Ph.D. thesis, Catholic University of Nijmegen (1990)
+  relationship: background
+  note: >-
+    Establishes the standing uniform all-n upper bound |a_n| <= 4/5 + (4/pi) sin(pi/20)
+    ≈ 0.9991785470 for bounded nonvanishing holomorphic functions on the unit disk.
+- title: A Proof of Krzyż's Conjecture for the Fifth Coefficient
+  authors:
+  - Nikolas Samaris
+  id: https://doi.org/10.1080/0278107031000152616
+  type: paper
+  location: Complex Variables, Theory and Application, Vol. 48 (2003), pp. 753-766
+  relationship: background
+  note: Resolves Krzyż's conjecture for n = 5.
+- title: The Krzyż conjecture revisited
+  authors:
+  - María J. Martín
+  - Eric T. Sawyer
+  - Ignacio Uriarte-Tuero
+  - Dragan Vukotić
+  id: https://doi.org/10.1016/j.aim.2014.12.031
+  type: paper
+  location: Advances in Mathematics, Vol. 273 (2015), pp. 716-745
+  relationship: background
+  note: Surveys and analyzes extremal problems and structural results for Krzyż's conjecture.
+- title: A computer-assisted proof of Krzyż's conjecture for the sixth coefficient
+  authors:
+  - Frank Wikström
+  id: https://arxiv.org/abs/2610.15206
+  type: paper
+  location: arXiv:2610.15206 (2026)
+  relationship: background
+  note: >-
+    Proves Krzyż's conjecture for n = 6 (and independently verifies n = 7 in v2), noting that
+    claimed full proofs in the literature are not generally accepted.
+- title: Krzyż's conjecture for the seventh coefficient
+  authors:
+  - Xiaohui Xie
+  id: https://arxiv.org/abs/2611.00397
+  type: paper
+  location: arXiv:2611.00397 (2026)
+  relationship: background
+  note: Proves Krzyż's conjecture for the seventh coefficient n = 7.
+- title: On extremal problems related to the Krzyż conjecture
+  authors:
+  - Sarah May Instanes
+  - Adrián Llinares
+  - Dragan Vukotić
+  id: https://arxiv.org/abs/2610.23817
+  type: paper
+  location: arXiv:2610.23817 (2026)
+  relationship: background
+  note: >-
+    Treats Krzyż's conjecture as open and cites Horowitz (1978) and Ermers (1990) as the standing
+    uniform all-n upper bounds.
+related_formalizations:
+- id: https://github.com/tomato414941/truth-mines/tree/d05bd4beb231695041033fb45289f718488da4cd/TruthMines/KrzyzUniformBound
+  relationship: adapts
+  note: >-
+    Initial Lean 4.33.1 formalization in the truth-mines repository (snapshot
+    d05bd4beb231695041033fb45289f718488da4cd) from which this standalone Lean 4.35.0
+    module-system package was extracted and adapted for Palomar Comparator verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all 11 compared theorems in Challenge.lean
+    and all 110 proved statements (14 theorems and 96 lemmas) across KrzyzUniformBound/*.lean
+    using only standard axioms [propext, Classical.choice, Quot.sound]. Covers holomorphic
+    negative-logarithm factorization, Carathéodory-Toeplitz reduction to N-atomic singular inner
+    functions (N <= n), boundary cosine integral representation, the Cotangent-Cauchy-Schwarz
+    inequality, the layer-cake differential inequality, sublevel and superlevel oscillation
+    bounds, exact closed-form maximization at gamma = 100/9, and the explicit rational enclosure
+    krzyzBoundExact < 86587/100000.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4.35.0 formalization and automated audits under human supervision.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Automated statement fidelity, axiom, and Palomar Comparator verification
+  notes: No independent human peer review has been performed yet.
+alignment:
+  namespace: KrzyzUniformBound
+  statements:
+  - source: Holomorphic negative-logarithm factorization on the unit disk
+    lean: KrzyzUniformBound.exists_holomorphic_neg_log
+    module: Challenge
+    status: proved
+    note: Factors any nonconstant bounded nonvanishing holomorphic function on the unit disk as zeta * exp(-p z) with ||zeta|| = 1, Im(p 0) = 0, and Re(p z) > 0.
+  - source: Carathéodory-Toeplitz atomic domination for shrunk functions
+    lean: KrzyzUniformBound.exists_atomic_dominating_coeff
+    module: Challenge
+    status: proved
+    note: Dominates |a_n(exp(-p(rho * z)))| by |a_n(atomicInner cfg)| for an N-atomic configuration with N <= n unless the n-th derivative vanishes.
+  - source: Boundary cosine integral identity for atomic singular inner functions
+    lean: KrzyzUniformBound.atomicInner_coeff_eq_cos_integral
+    module: Challenge
+    status: proved
+    note: Expresses |a_n(atomicInner cfg)| as (1/(2*pi)) times the boundary cosine integral of atomicPhase cfg theta - n*theta - theta_0.
+  - source: Full reduction from bounded nonvanishing holomorphic functions to atomic cosine integrals
+    lean: KrzyzUniformBound.krzyz_reduction_to_atomic_cos_integral
+    module: Challenge
+    status: proved
+    note: Transfers any nonnegative uniform bound on N-atomic boundary cosine integrals (N <= n) to |a_n(f)| for all bounded nonvanishing holomorphic f on the unit disk.
+  - source: Cotangent-Cauchy-Schwarz inequality
+    lean: KrzyzUniformBound.cotangent_cauchy_schwarz
+    module: Challenge
+    status: proved
+    note: Bounds the integral of atomicSlope cfg over its lambda-sublevel set by lambda times the measure of its lambda-superlevel set for every lambda > 0.
+  - source: Layer-cake differential inequality for slopeCumul
+    lean: KrzyzUniformBound.slopeCumul_ge_sqrt
+    module: Challenge
+    status: proved
+    note: Proves slopeCumul cfg n 1 * sqrt(gamma) <= slopeCumul cfg n gamma for all n >= 1 and gamma >= 1.
+  - source: Uniform all-n atomic oscillatory cosine-integral bound
+    lean: KrzyzUniformBound.atomic_cos_integral_le_exact
+    module: Challenge
+    status: proved
+    note: Proves that the normalized boundary cosine integral of every N-atomic configuration with 1 <= n and N <= n is at most krzyzBoundExact.
+  - source: Explicit rational upper bound on krzyzBoundExact
+    lean: KrzyzUniformBound.krzyzBoundExact_lt_rat
+    module: Challenge
+    status: proved
+    note: Proves krzyzBoundExact < 86587/100000 via alternating cosine Taylor bounds, sqrt(69) < 830663/100000, and Real.pi_gt_d6.
+  - source: Closed-form uniform all-n Krzyż coefficient bound
+    lean: KrzyzUniformBound.krzyz_uniform_bound_exact
+    module: Challenge
+    status: proved
+    note: Proves ||iteratedDeriv n f 0 / n!|| <= (10/13)(1 - arccos(10/13)/pi) + sqrt(69)/(13*pi) + 18/(91*pi) for all n >= 1 and bounded nonvanishing holomorphic f on Metric.ball 0 1.
+  - source: Strict rational uniform all-n Krzyż coefficient bound (< 86587/100000)
+    lean: KrzyzUniformBound.krzyz_uniform_bound_lt
+    module: Challenge
+    status: proved
+    note: Proves ||iteratedDeriv n f 0 / n!|| < 86587/100000 for all n >= 1 and bounded nonvanishing holomorphic f on Metric.ball 0 1.
+  - source: Rational uniform all-n Krzyż coefficient bound (<= 86587/100000)
+    lean: KrzyzUniformBound.krzyz_uniform_bound
+    module: Challenge
+    status: proved
+    note: Proves ||iteratedDeriv n f 0 / n!|| <= 86587/100000 for all n >= 1 and bounded nonvanishing holomorphic f on Metric.ball 0 1.
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).
