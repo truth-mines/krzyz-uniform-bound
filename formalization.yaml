@@ -10,6 +10,10 @@ project:
     - Toru Tanaka
   license: MIT
 sources:
+  - title: "Uniform coefficient bound for Krzyż's conjecture"
+    type: original-proof
+    relationship: other
+    note: "Self-contained Lean 4.35.0 formalization of the explicit uniform all-n Taylor coefficient upper bound (10/13)(1 - arccos(10/13)/pi) + sqrt(69)/(13*pi) + 18/(91*pi) < 86587/100000 for bounded nonvanishing holomorphic functions on the unit disk."
   - title: "Coefficient problem for non-vanishing functions"
     authors:
       - "Jan G. Krzyż"
