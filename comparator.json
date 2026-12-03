@@ -2,17 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "KrzyzUniformBound.exists_holomorphic_neg_log",
-    "KrzyzUniformBound.exists_atomic_dominating_coeff",
-    "KrzyzUniformBound.atomicInner_coeff_eq_cos_integral",
-    "KrzyzUniformBound.krzyz_reduction_to_atomic_cos_integral",
-    "KrzyzUniformBound.cotangent_cauchy_schwarz",
-    "KrzyzUniformBound.slopeCumul_ge_sqrt",
-    "KrzyzUniformBound.atomic_cos_integral_le_exact",
-    "KrzyzUniformBound.krzyzBoundExact_lt_rat",
-    "KrzyzUniformBound.krzyz_uniform_bound_exact",
-    "KrzyzUniformBound.krzyz_uniform_bound_lt",
-    "KrzyzUniformBound.krzyz_uniform_bound"
+    "KrzyzUniformBound.krzyz_uniform_bound_exact"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -1598,6 +1598,16 @@ theorem cotangent_cauchy_schwarz (cfg : AtomicConfig) (lam : ℝ) (hlam : 0 < la
 
 /-! ### Slope tail distribution, cumulative integral, and layer-cake ODE -/
 
+/-- Normalized tail distribution `S(t) = (1/(2π)) · |{θ ∈ (t₀, t₀ + 2π) : φ'(θ) > t n}|`. -/
+noncomputable def slopeTail (cfg : AtomicConfig) (n : ℕ) (t : ℝ) : ℝ :=
+  (1 / (2 * Real.pi)) *
+    (volume {θ ∈ Set.Ioo cfg.firstAngle (cfg.firstAngle + 2 * Real.pi) |
+      t * (n : ℝ) < atomicSlope cfg θ}).toReal
+
+/-- Cumulative integral `I(t) = ∫_0^t S(u) du`. -/
+noncomputable def slopeCumul (cfg : AtomicConfig) (n : ℕ) (t : ℝ) : ℝ :=
+  ∫ u in (0 : ℝ)..t, slopeTail cfg n u
+
 lemma slopeTail_nonneg (cfg : AtomicConfig) (n : ℕ) (t : ℝ) :
     0 ≤ slopeTail cfg n t := by
   unfold slopeTail

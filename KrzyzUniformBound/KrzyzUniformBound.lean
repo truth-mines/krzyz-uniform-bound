@@ -1,5 +1,6 @@
 module
 
+public import Mathlib
 public import KrzyzUniformBound.AtomicBoundaryIntegral
 public import KrzyzUniformBound.NumericBound
 public import KrzyzUniformBound.OscillatoryBounds
@@ -35,10 +36,13 @@ theorem krzyz_uniform_bound_exact
     (hf_nz : ∀ z ∈ Metric.ball 0 1, f z ≠ 0)
     (hf_le : ∀ z ∈ Metric.ball 0 1, ‖f z‖ ≤ 1)
     (n : ℕ) (hn : 1 ≤ n) :
-    ‖iteratedDeriv n f 0 / (n.factorial : ℂ)‖ ≤ krzyzBoundExact :=
-  krzyz_reduction_to_atomic_cos_integral f hf_diff hf_nz hf_le n hn
-    krzyzBoundExact krzyzBoundExact_nonneg
-    (fun cfg hN θ₀ => atomic_cos_integral_le_exact cfg n hn hN θ₀)
+    ‖iteratedDeriv n f 0 / (n.factorial : ℂ)‖ ≤
+      (10 / 13 : ℝ) * (1 - Real.arccos (10 / 13) / Real.pi) +
+        Real.sqrt 69 / (13 * Real.pi) + 18 / (91 * Real.pi) := by
+  simpa only [krzyzBoundExact] using
+    krzyz_reduction_to_atomic_cos_integral f hf_diff hf_nz hf_le n hn
+      krzyzBoundExact krzyzBoundExact_nonneg
+      (fun cfg hN θ₀ => atomic_cos_integral_le_exact cfg n hn hN θ₀)
 
 /-- **Strict explicit rational uniform all-`n` Krzyż coefficient bound (`< 86587 / 100000`)**:
 for every `n ≥ 1` and every holomorphic `f : 𝔻 → ℂ` satisfying `f z ≠ 0` and `‖f z‖ ≤ 1`

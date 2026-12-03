@@ -2,10 +2,10 @@ module
 
 public import KrzyzUniformBound.ChallengeDefs
 public import KrzyzUniformBound.Defs
-public import KrzyzUniformBound.LogRepresentation
 public import KrzyzUniformBound.CaratheodoryToeplitz
-public import KrzyzUniformBound.AtomicBoundaryIntegral
+public import KrzyzUniformBound.LogRepresentation
 public import KrzyzUniformBound.SlopeDistribution
-public import KrzyzUniformBound.OscillatoryBounds
 public import KrzyzUniformBound.NumericBound
-public import KrzyzUniformBound.UniformBound
+public import KrzyzUniformBound.AtomicBoundaryIntegral
+public import KrzyzUniformBound.OscillatoryBounds
+public import KrzyzUniformBound.KrzyzUniformBound
