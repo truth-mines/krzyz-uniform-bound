@@ -37,7 +37,7 @@ lake build Challenge Solution
 
 ## Sources and related formalization
 
-- Companion manuscript: T. Tanaka, *A Kernel-Verified Uniform Bound of 0.85084 for the Krzyż Coefficient Problem*, Hexagon deposit `hexagon:2612.00913v1` (December 2026), <https://hexagonmath.org/2612.00913v1> (newly deposited companion write-up; may not be independently fetchable prior to Hexagon public release).
+- Companion manuscript: T. Tanaka, *A Kernel-Verified Uniform Bound of 0.85084 for the Krzyż Coefficient Problem*, Hexagon `hexagon:2612.00913v1` (December 2026), <https://hexagonmath.org/2612.00913v1>.
 - Prior formalization (version 1 of this entry): Palomar Registry `PALOMAR-2026-12-03-000074` v1 (`truth-mines/krzyz-uniform-bound` commit `5226a3e129c790977812b437ae7e06d0161bdffa`, single-cutoff bound `< 86587 / 100000`).
 - J. Krzyż, “Coefficient problem for bounded non-vanishing functions,” *Annales Polonici Mathematici* 20(3) (1968), 314 (Problem 1).
 - C. Horowitz, “Coefficients of nonvanishing functions in H∞,” *Israel Journal of Mathematics* 30(3) (1978), 285–291. [doi:10.1007/BF02761076](https://doi.org/10.1007/BF02761076).

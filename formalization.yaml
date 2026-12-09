@@ -3,7 +3,7 @@ version: v0.4
 project:
   name: "Uniform coefficient bound (< 85084/100000) for Krzyż's conjecture"
   description: >-
-    A Lean 4 formalization of the uniform all-index upper bound |a_n| < 85084/100000 for the Taylor coefficients of every bounded nonvanishing holomorphic function on the open unit disk (n >= 1). The proof sharpens version 1 (PALOMAR-2026-12-03-000074, < 86587/100000) via coupled inner-crossing phase cancellation and a ten-band slope-layer Fubini decomposition reduced by Abel summation to an explicit concave profile. The result is non-sharp and does not settle Krzyż's conjectured bound 2/e.
+    A Lean 4 formalization of the uniform all-index upper bound |a_n| < 85084/100000 for the Taylor coefficients of every nonvanishing holomorphic function f on the open unit disk satisfying |f(z)| <= 1 throughout the open unit disk (n >= 1). The proof sharpens version 1 (PALOMAR-2026-12-03-000074, < 86587/100000) via coupled inner-crossing phase cancellation and a ten-band slope-layer Fubini decomposition reduced by Abel summation to an explicit concave profile. The result is non-sharp and does not settle Krzyż's conjectured bound 2/e.
   authors:
     - Toru Tanaka
   responsible_maintainers:
@@ -13,7 +13,7 @@ sources:
   - title: "Coupled multi-band uniform coefficient bound (< 85084/100000) for Krzyż's conjecture"
     type: original-proof
     relationship: other
-    note: "Self-contained Lean 4.35.0 formalization establishing |a_n| <= krzyzMultiBandExact < 85084/100000 for every n >= 1 via coupled inner-crossing cancellation and a ten-band Fubini slope-layer decomposition, upgrading the single-cutoff v1 formalization (PALOMAR-2026-12-03-000074)."
+    note: "Self-contained Lean 4.35.0 formalization establishing |a_n| <= krzyzMultiBandExact < 85084/100000 for every n >= 1 and every nonvanishing holomorphic f on the open unit disk with |f(z)| <= 1 throughout the open unit disk, via coupled inner-crossing cancellation and a ten-band Fubini slope-layer decomposition, upgrading the single-cutoff v1 formalization (PALOMAR-2026-12-03-000074)."
   - title: "A Kernel-Verified Uniform Bound of 0.85084 for the Krzyż Coefficient Problem"
     authors:
       - "Toru Tanaka"
@@ -22,7 +22,7 @@ sources:
     location: "Theorem 1.1"
     relationship: other
     author_endorsement: participated
-    note: "Companion manuscript by the same author (Hexagon deposit hexagon:2612.00913v1, December 2026) giving a mathematical write-up of this Lean 4 formalization (Theorem 1.1) and the earlier single-cutoff bound (Theorem 1.2). As a newly deposited Hexagon preprint, the URL may not be independently fetchable prior to Hexagon public release or offline; the complete kernel-checked proof lives in this repository."
+    note: "Companion manuscript by the same author (published on Hexagon as hexagon:2612.00913v1, December 2026) giving a mathematical write-up of this Lean 4 formalization (Theorem 1.1) and the earlier single-cutoff bound (Theorem 1.2); the complete kernel-checked proof lives in this repository."
   - title: "Coefficient problem for bounded non-vanishing functions"
     authors:
       - "Jan G. Krzyż"
@@ -81,7 +81,7 @@ classification:
   msc2020:
     - 30C50
 status:
-  scope: "Uniform strict rational upper bound (< 85084/100000) for every positive-order Taylor coefficient of a bounded nonvanishing holomorphic function on the open unit disk."
+  scope: "Uniform strict rational upper bound (< 85084/100000) for every positive-order Taylor coefficient of a nonvanishing holomorphic function f on the open unit disk satisfying |f(z)| <= 1 throughout the open unit disk."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:

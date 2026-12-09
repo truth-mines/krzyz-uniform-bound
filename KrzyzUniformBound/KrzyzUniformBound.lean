@@ -14,7 +14,8 @@ This module combines the complex-analytic reduction (`AtomicBoundaryIntegral`) w
 coupled inner-crossing and multi-band slope-layer oscillation bounds
 (`CoupledMultiBandOscillation`, `CoupledNumericBound`) — as well as the earlier single-cutoff
 bounds (`OscillatoryBounds`, `NumericBound`) — to establish uniform all-`n` coefficient upper
-bounds for bounded nonvanishing holomorphic functions on the open unit disk:
+bounds for nonvanishing holomorphic functions `f` on the open unit disk satisfying `‖f z‖ ≤ 1`
+throughout the open unit disk:
 
 * `krzyz_uniform_bound_multiband_lt`: for every `n ≥ 1` and every holomorphic `f : 𝔻 → ℂ`
   with `f z ≠ 0` and `‖f z‖ ≤ 1` on `Metric.ball 0 1`,

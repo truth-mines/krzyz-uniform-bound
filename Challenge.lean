@@ -8,8 +8,9 @@ set_option autoImplicit false
 
 namespace KrzyzUniformBound
 
-/-- Uniform all-index upper bound (`< 85084 / 100000`) for the Taylor coefficients of a bounded
-nonvanishing holomorphic function on the open unit disk. -/
+/-- Uniform all-index upper bound (`< 85084 / 100000`) for the Taylor coefficients of a
+nonvanishing holomorphic function `f` on the open unit disk satisfying `|f(z)| ≤ 1` throughout
+the open unit disk. -/
 theorem krzyz_uniform_bound_multiband_lt
     (f : ℂ → ℂ)
     (hf_diff : DifferentiableOn ℂ f (Metric.ball 0 1))
