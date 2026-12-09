@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "KrzyzUniformBound.krzyz_uniform_bound_exact"
+    "KrzyzUniformBound.krzyz_uniform_bound_multiband_lt"
   ],
   "definition_names": [],
   "permitted_axioms": [

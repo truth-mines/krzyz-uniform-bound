@@ -8,4 +8,6 @@ public import KrzyzUniformBound.SlopeDistribution
 public import KrzyzUniformBound.NumericBound
 public import KrzyzUniformBound.AtomicBoundaryIntegral
 public import KrzyzUniformBound.OscillatoryBounds
+public import KrzyzUniformBound.CoupledMultiBandOscillation
+public import KrzyzUniformBound.CoupledNumericBound
 public import KrzyzUniformBound.KrzyzUniformBound

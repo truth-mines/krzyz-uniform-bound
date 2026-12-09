@@ -1,27 +1,36 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: "Uniform coefficient bound for Krzyż's conjecture"
+  name: "Uniform coefficient bound (< 85084/100000) for Krzyż's conjecture"
   description: >-
-    A Lean formalization of an explicit uniform all-n upper bound for the Taylor coefficients of bounded nonvanishing holomorphic functions on the unit disk. The result is non-sharp and does not settle Krzyż's conjecture.
+    A Lean 4 formalization of the uniform all-index upper bound |a_n| < 85084/100000 for the Taylor coefficients of every bounded nonvanishing holomorphic function on the open unit disk (n >= 1). The proof sharpens version 1 (PALOMAR-2026-12-03-000074, < 86587/100000) via coupled inner-crossing phase cancellation and a ten-band slope-layer Fubini decomposition reduced by Abel summation to an explicit concave profile. The result is non-sharp and does not settle Krzyż's conjectured bound 2/e.
   authors:
     - Toru Tanaka
   responsible_maintainers:
     - Toru Tanaka
   license: MIT
 sources:
-  - title: "Uniform coefficient bound for Krzyż's conjecture"
+  - title: "Coupled multi-band uniform coefficient bound (< 85084/100000) for Krzyż's conjecture"
     type: original-proof
     relationship: other
-    note: "Self-contained Lean 4.35.0 formalization of the explicit uniform all-n Taylor coefficient upper bound (10/13)(1 - arccos(10/13)/pi) + sqrt(69)/(13*pi) + 18/(91*pi) < 86587/100000 for bounded nonvanishing holomorphic functions on the unit disk."
-  - title: "Coefficient problem for non-vanishing functions"
+    note: "Self-contained Lean 4.35.0 formalization establishing |a_n| <= krzyzMultiBandExact < 85084/100000 for every n >= 1 via coupled inner-crossing cancellation and a ten-band Fubini slope-layer decomposition, upgrading the single-cutoff v1 formalization (PALOMAR-2026-12-03-000074)."
+  - title: "A Kernel-Verified Uniform Bound of 0.85084 for the Krzyż Coefficient Problem"
+    authors:
+      - "Toru Tanaka"
+    id: "https://hexagonmath.org/2612.00913v1"
+    type: paper
+    location: "Theorem 1.1"
+    relationship: other
+    author_endorsement: participated
+    note: "Companion manuscript by the same author (Hexagon deposit hexagon:2612.00913v1, December 2026) giving a mathematical write-up of this Lean 4 formalization (Theorem 1.1) and the earlier single-cutoff bound (Theorem 1.2). As a newly deposited Hexagon preprint, the URL may not be independently fetchable prior to Hexagon public release or offline; the complete kernel-checked proof lives in this repository."
+  - title: "Coefficient problem for bounded non-vanishing functions"
     authors:
       - "Jan G. Krzyż"
-    id: "Annales Polonici Mathematici 20 (1968), 314–316"
+    id: "Annales Polonici Mathematici 20(3) (1968), 314"
     type: paper
-    location: "p. 314"
+    location: "p. 314, Problem 1"
     relationship: background
-    note: "Original statement of the coefficient problem; the present uniform bound is not claimed to be the conjectured sharp estimate."
+    note: "Original statement of the coefficient problem; the present uniform bound is not claimed to be the conjectured sharp estimate 2/e."
   - title: "Coefficients of nonvanishing functions in H∞"
     authors:
       - "Charles Horowitz"
@@ -29,13 +38,14 @@ sources:
     type: paper
     location: "Israel Journal of Mathematics 30(3) (1978), 285–291"
     relationship: background
+    note: "Classical uniform all-n upper bound 1 - 1/(3*pi) + (4/pi) sin(1/12) ~= 0.9998772379."
   - title: "Coefficient Estimates for Bounded Nonvanishing Functions"
     authors:
       - "Rudolphus Johannes Petrus Maria Ermers"
     id: "R. Ermers, Ph.D. thesis, Katholieke Universiteit Nijmegen, 1990; Wibro Dissertatiedrukkerij, Helmond, 88 pp."
     type: book
     relationship: background
-    note: "Thesis containing a classical improved uniform coefficient estimate."
+    note: "Thesis containing the classical improved uniform all-n bound 4/5 + (4/pi) sin(pi/20) ~= 0.9991785470."
   - title: "The Krzyż conjecture revisited"
     authors:
       - "María J. Martín"
@@ -50,25 +60,28 @@ sources:
   - title: "A computer-assisted proof of Krzyż's conjecture for the sixth coefficient"
     authors:
       - "Frank Wikström"
-    id: "https://arxiv.org/abs/2610.15206"
+    id: "https://arxiv.org/abs/2610.15206v2"
     type: paper
     relationship: background
-    note: "Recent coefficient-specific result, not an all-index solution."
+    note: "Computer-assisted proof of the sharp bound 2/e for n = 6 (with v2 independently verifying n = 7); not an all-index uniform bound."
   - title: "Krzyż's conjecture for the seventh coefficient"
     authors:
       - "Xiaohui Xie"
-    id: "https://arxiv.org/abs/2611.00397"
+    id: "https://arxiv.org/abs/2611.00397v1"
     type: paper
     relationship: background
-    note: "Recent coefficient-specific result, not an all-index solution."
-related_formalizations: []
+    note: "Computer-assisted proof of the sharp bound 2/e for n = 7 (verification certificates doi:10.5281/zenodo.23816750); not an all-index uniform bound."
+related_formalizations:
+  - id: "PALOMAR-2026-12-03-000074"
+    relationship: supersedes
+    note: "Version 1 of this Palomar entry (truth-mines/krzyz-uniform-bound commit 5226a3e129c790977812b437ae7e06d0161bdffa), which proved the single-cutoff uniform bound (10/13)(1 - arccos(10/13)/pi) + sqrt(69)/(13*pi) + 18/(91*pi) < 86587/100000. This v2 update strictly sharpens the uniform bound to < 85084/100000 via coupled inner-crossing cancellation and a ten-band Fubini decomposition while retaining the v1 single-cutoff proofs in the solution modules."
 classification:
   arxiv:
     - math.CV
   msc2020:
     - 30C50
 status:
-  scope: "Uniform upper bound for every positive Taylor coefficient of a bounded nonvanishing holomorphic function on the unit disk."
+  scope: "Uniform strict rational upper bound (< 85084/100000) for every positive-order Taylor coefficient of a bounded nonvanishing holomorphic function on the open unit disk."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -76,7 +89,7 @@ status:
     - Classical.choice
     - Quot.sound
   main_results:
-    - declaration: "KrzyzUniformBound.krzyz_uniform_bound_exact"
+    - declaration: "KrzyzUniformBound.krzyz_uniform_bound_multiband_lt"
       file: "KrzyzUniformBound/KrzyzUniformBound.lean"
       sorry_count: 0
       axioms:
@@ -88,14 +101,14 @@ status:
 automation:
   methods:
     - method: agent
-      framework: "Codex"
-      tool_setup: "AI-assisted Lean formalization and code migration; Lean 4.35.0, Mathlib, and automated audit tooling."
-      prompting_notes: "The formalization and audit work used AI assistance under human responsibility. No model-level attribution or complete prompt log is claimed here."
+      framework: "AI-assisted agentic formalization"
+      tool_setup: "AI-assisted Lean 4.35.0 formalization, proof engineering, and automated audits with Mathlib and Comparator."
+      prompting_notes: "The formalization, multi-band analytic sharpening, and audit checks used AI assistance under human responsibility. No model-level attribution or complete prompt log is claimed here."
   spend_usd: "Subscription-based usage; no task-specific cost recorded."
 review:
   status: agent-reviewed
   reviewers:
-    - "AI-assisted statement and source audit"
-    - "Automated Lean build, Comparator, and axiom checks"
-  notes: "Agent-assisted and mechanical checks were performed for statement alignment, proof compilation, and permitted axioms. No independent human mathematical peer review is claimed."
+    - "AI-assisted statement, citation, and proof-account audit"
+    - "Automated Lean build, Comparator, independent kernel, and axiom checks"
+  notes: "Agent-assisted and mechanical checks were performed for statement alignment, proof compilation, zero private constants in Challenge, and permitted axioms. No independent human mathematical peer review is claimed."
 acknowledgements: "Mathlib and the Lean 4 toolchain, including Lean, Lake, and Comparator."
